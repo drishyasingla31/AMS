@@ -1,0 +1,29 @@
+AI ATTENDANCE SYSTEM
+
+WORKING FEATURES:
+- Student Registration
+- Roll Number Validation
+- Branch Validation
+- Face Capture
+- Face Storage
+- Face Verification using ArcFace
+- Attendance Storage
+- Student List Page
+
+LAST VERIFIED:
+15 June 2026
+
+THRESHOLD:
+distance < 0.35
+
+TEST RESULTS:
+Own Face = 0.349193 (PASS)
+Sister Face = 0.441322 (FAIL)
+
+NEXT TASKS:
+1. Attendance History
+2. Approval Check
+3. Timetable
+4. Attendance Window
+5. Student Dashboard
+6. Government Portal UI

@@ -1,0 +1,116 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Registered Students</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .yes {
+            color: green;
+            font-weight: bold;
+        }
+
+        .no {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Registered Students</h1>
+
+    <table>
+
+        <tr>
+            <th>Name</th>
+            <th>Roll Number</th>
+            <th>Branch</th>
+            <th>Face Registered</th>
+            <th>Approved</th>
+            <th>Face</th>
+            <th>Approval</th>
+            <th>Delete</th>
+        </tr>
+
+        {% for student in students %}
+
+        <tr>
+
+            <td>{{ student[1] }}</td>
+            <td>{{ student[2] }}</td>
+            <td>{{ student[3] }}</td>
+
+            <td>
+                {% if student[4] %}
+                <span class="yes">YES</span>
+                {% else %}
+                <span class="no">NO</span>
+                {% endif %}
+            </td>
+
+            <td>
+                {% if student[5] == 1 %}
+                <span class="yes">YES</span>
+                {% else %}
+                <span class="no">NO</span>
+                {% endif %}
+            </td>
+
+            <td>
+                <a href="/capture_face/{{ student[2] }}">
+                    <button>Capture Face</button>
+                </a>
+            </td>
+
+            <td>
+                {% if student[5] == 0 %}
+                <a href="/approve/{{ student[2] }}">
+                    <button>Approve</button>
+                </a>
+                {% else %}
+                Approved
+                {% endif %}
+            </td>
+
+            <td>
+                <a href="/delete/{{ student[2] }}">
+                    <button>Delete</button>
+                </a>
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+
+</html>
+{% endblock %}

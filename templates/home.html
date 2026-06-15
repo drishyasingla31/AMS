@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2>Welcome</h2>
+
+<p>
+    This portal is used for student registration,
+    face verification, attendance marking,
+    and attendance management.
+</p>
+
+<br>
+
+<a href="/register">
+    <button>Student Registration</button>
+</a>
+
+<a href="/students">
+    <button>Student Records</button>
+</a>
+
+<a href="/attendance">
+    <button>Mark Attendance</button>
+</a>
+
+<a href="/history">
+    <button>Attendance History</button>
+</a>
+
+{% endblock %}
